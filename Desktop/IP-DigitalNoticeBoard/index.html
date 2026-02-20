@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notice Board Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="portal">
+        <section class="portal-hero">
+            <div class="brand">
+                <span class="logo">NB</span>
+                <span>Notice Board Portal</span>
+            </div>
+            <h1>Welcome to the Role-Based Notice Board</h1>
+            <p class="helper">
+                Choose your portal to continue. Student and Faculty dashboards are protected with demo credentials.
+            </p>
+        </section>
+
+        <section class="portal-actions">
+            <a class="portal-card" href="student-login.html">
+                <h2>Student Portal</h2>
+                <p>View notices, announcements, and updates.</p>
+                <span class="pill">Student Login</span>
+            </a>
+            <a class="portal-card" href="faculty-login.html">
+                <h2>Faculty Portal</h2>
+                <p>Manage notices and access the admin panel.</p>
+                <span class="pill">Faculty Login</span>
+            </a>
+        </section>
+
+        <section class="notices">
+            <h2>Recent Notices</h2>
+            <ul class="notice-list">
+                <!-- Notices will be populated here by JavaScript -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="js/portal.js"></script>
+    <script>
+        // JavaScript to fetch and display notices
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('api/notices') // Adjust the API endpoint as needed
+                .then(response => response.json())
+                .then(data => {
+                    const noticeList = document.querySelector('.notice-list');
+                    data.forEach(notice => {
+                        const li = document.createElement('li');
+                        li.className = 'notice-item';
+                        li.innerHTML = `<strong>${notice.title}</strong><p>${notice.description}</p>`;
+                        noticeList.appendChild(li);
+                    });
+                })
+                .catch(error => console.error('Error fetching notices:', error));
+        });
+    </script>
+</body>
+
+</html>
+USE noticeboard_db;
+SELECT * FROM notices ORDER BY created_at DESC LIMIT 5;

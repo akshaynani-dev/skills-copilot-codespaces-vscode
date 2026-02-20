@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# System files
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log

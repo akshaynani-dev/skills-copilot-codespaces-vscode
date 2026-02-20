@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Notice Board Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="dashboard" data-role="student">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo">NB</span>
+                <span>Notice Board</span>
+            </div>
+            <ul class="nav">
+                <li class="active">Dashboard</li>
+                <li>Notices</li>
+                <li>Profile</li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h1 class="card-title">Student Portal</h1>
+                        <p class="helper">Stay up to date with the latest announcements.</p>
+                    </div>
+                    <div class="stack">
+                        <span class="role-badge">Student</span>
+                        <button id="logout-btn" class="btn btn-outline" type="button">Logout</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Active Notices</h2>
+                </div>
+                <div id="notice-list" class="notice-list"></div>
+                <p id="empty-state" class="helper">No active notices right now.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/notices.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
